@@ -1,23 +1,22 @@
-use std::env;
-use std::fs;
-use std::fs::read_to_string;
+use std::process;
 
+use minigrep::Config;
 
 fn main() {
-    let args:Vec<String>=env::args().collect();
+    let args: Vec<String> = std::env::args().collect();
+
+    let config = Config::build(args).unwrap_or_else(|err| {
+        eprintln!("Error: {err}");
+        process::exit(1)
+
+    });
+
+    if let Err(e) = minigrep::run(config) {
+        eprintln!("Application error: {e}");
+        process::exit(1);
+    }
 
 
-    print!("{}",args.len());
-
-    println!("{},{}",args[0],args[1]);
-
-    let file_path=&args[2];
-    let search_key=&args[1];
-    
-    println!("you are searching {} in {}",search_key,file_path);
-
-    let content = std::fs::read_to_string(file_path).expect("can not read");
-
-    println!("{content}")
-    
 }
+
+
